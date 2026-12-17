@@ -20,6 +20,9 @@ RUN apk add --no-cache curl ca-certificates \
 # Final stage: only what's needed to run, no curl, no build tooling
 FROM python:3.15.2-alpine3.24
 
+# CI passes the build date, so the first build of a new day reruns apk upgrade instead of reusing the cached layer
+ARG APK_REFRESH
+
 # Runs as root since docker.sock is root-equivalent anyway; apk upgrade picks up alpine security backports, and the host-owned repos under /repository need git's safe.directory
 RUN apk upgrade --no-cache \
     && apk add --no-cache git docker-cli docker-cli-compose ca-certificates tzdata \
