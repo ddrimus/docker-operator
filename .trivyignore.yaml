@@ -85,3 +85,160 @@ vulnerabilities:
       - usr/local/bin/sops
     statement: crypto/tls ECH server DoS, no TLS server
     expired_at: 2027-03-31
+
+  # sops only runs "sops --decrypt" with an age key on local files; while those files list only age keys, no network, KMS, HTTP, TLS, SSH, HTML or JWE code runs
+  - id: CVE-2026-111943
+    paths:
+      - usr/local/bin/sops
+    statement: crypto/x509 intermediate chain MITM, sops makes no TLS connections with age
+    expired_at: 2027-03-31
+
+  - id: CVE-2026-97044
+    paths:
+      - usr/local/bin/sops
+    statement: Unicode hostname to ASCII size limit in net/http and x/net, no untrusted hostnames
+    expired_at: 2027-03-31
+
+  - id: CVE-2026-97047
+    paths:
+      - usr/local/bin/sops
+    statement: trailers from a malicious backend in net/http and x/net, no HTTP client calls with age
+    expired_at: 2027-03-31
+
+  - id: CVE-2026-97048
+    paths:
+      - usr/local/bin/sops
+    statement: crafted Content-Type or Content-Disposition header, no HTTP traffic
+    expired_at: 2027-03-31
+
+  - id: CVE-2026-97049
+    paths:
+      - usr/local/bin/sops
+    statement: Content-Disposition field or file name parsing, no HTTP traffic
+    expired_at: 2027-03-31
+
+  - id: CVE-2026-97053
+    paths:
+      - usr/local/bin/sops
+    statement: HTTPS proxy can observe content, no HTTPS calls with age
+    expired_at: 2027-03-31
+
+  - id: CVE-2026-97054
+    paths:
+      - usr/local/bin/sops
+    statement: net/http HTTP/1 server race DoS, no HTTP server
+    expired_at: 2027-03-31
+
+  - id: CVE-2026-56866
+    paths:
+      - usr/local/bin/sops
+    statement: net/http CONNECT response poisoning, no proxy or HTTP client calls
+    expired_at: 2027-03-31
+
+  - id: CVE-2026-94439
+    paths:
+      - usr/local/bin/sops
+    statement: net/http CONNECT request smuggling, no proxy or HTTP client calls
+    expired_at: 2027-03-31
+
+  - id: CVE-2026-78659
+    paths:
+      - usr/local/bin/sops
+    statement: HTTP/2 trailer memory DoS in net/http and x/net, no HTTP traffic
+    expired_at: 2027-03-31
+
+  - id: CVE-2026-78660
+    paths:
+      - usr/local/bin/sops
+    statement: HTTP/2 framing response smuggling in net/http and x/net, no HTTP traffic
+    expired_at: 2027-03-31
+
+  - id: CVE-2026-78663
+    paths:
+      - usr/local/bin/sops
+    statement: HTTP/2 server flow control bypass in net/http and x/net, no HTTP server
+    expired_at: 2027-03-31
+
+  - id: CVE-2026-97032
+    paths:
+      - usr/local/bin/sops
+    statement: HTTP/2 HPACK encoder race in net/http and x/net, no HTTP traffic
+    expired_at: 2027-03-31
+
+  - id: CVE-2026-94440
+    paths:
+      - usr/local/bin/sops
+    statement: mime/multipart form memory limit bypass, no form parsing
+    expired_at: 2027-03-31
+
+  - id: CVE-2026-94448
+    paths:
+      - usr/local/bin/sops
+    statement: html/template XSS in JS template literals, no HTML output
+    expired_at: 2027-03-31
+
+  - id: CVE-2026-97030
+    paths:
+      - usr/local/bin/sops
+    statement: html/template XSS via yield keyword, no HTML output
+    expired_at: 2027-03-31
+
+  - id: CVE-2026-78661
+    paths:
+      - usr/local/bin/sops
+    statement: x/net/html parser DoS, no HTML input
+    expired_at: 2027-03-31
+
+  - id: CVE-2026-97045
+    paths:
+      - usr/local/bin/sops
+    statement: x/net/html namespace XSS, no HTML rendering
+    expired_at: 2027-03-31
+
+  - id: CVE-2026-56851
+    paths:
+      - usr/local/bin/sops
+    statement: x/text Nickname profile DoS, input is our own files
+    expired_at: 2027-03-31
+
+  - id: CVE-2026-56855
+    paths:
+      - usr/local/bin/sops
+    statement: x/crypto/ssh crafted message DoS, sops does not use ssh
+    expired_at: 2027-03-31
+
+  - id: CVE-2026-78662
+    paths:
+      - usr/local/bin/sops
+    statement: x/crypto/ssh channel request flooding, sops does not use ssh
+    expired_at: 2027-03-31
+
+  - id: CVE-2026-84303
+    paths:
+      - usr/local/bin/sops
+    statement: gRPC RBAC header matching bypass, only used by sops keyservice which never runs here
+    expired_at: 2027-03-31
+
+  - id: CVE-2026-116585
+    paths:
+      - usr/local/bin/sops
+    statement: go-jose empty JWE ciphertext DoS, only used by cloud KMS backends, age only here
+    expired_at: 2027-03-31
+
+  - id: CVE-2026-116586
+    paths:
+      - usr/local/bin/sops
+    statement: go-jose nested JSON DoS, only used by cloud KMS backends, age only here
+    expired_at: 2027-03-31
+
+  - id: CVE-2026-116587
+    paths:
+      - usr/local/bin/sops
+    statement: go-jose crafted RSA JWK DoS, only used by cloud KMS backends, age only here
+    expired_at: 2027-03-31
+
+  - id: CVE-2026-128085
+    paths:
+      - usr/local/bin/sops
+    statement: OpenTelemetry attribute truncation DoS, no telemetry exporter runs
+    expired_at: 2027-03-31
