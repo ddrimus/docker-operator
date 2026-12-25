@@ -1,5 +1,5 @@
 # Builder stage: only this stage needs curl, it never reaches the final image
-FROM python:3.15.2-alpine3.24 AS builder
+FROM python:3.15.3-alpine3.24 AS builder
 
 # ash supports pipefail, so a failing step inside a pipe like the checksum check stops the build instead of passing silently
 SHELL ["/bin/ash", "-eo", "pipefail", "-c"]
@@ -18,7 +18,7 @@ RUN apk add --no-cache curl ca-certificates \
     && chmod +x /usr/local/bin/sops
 
 # Final stage: only what's needed to run, no curl, no build tooling
-FROM python:3.15.2-alpine3.24
+FROM python:3.15.3-alpine3.24
 
 # CI passes the build date, so the first build of a new day reruns apk upgrade instead of reusing the cached layer
 ARG APK_REFRESH
